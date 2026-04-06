@@ -1,169 +1,113 @@
-# 🛒 Zepto E-commerce SQL Data Analyst Portfolio Project
-This is a complete, real-world data analyst portfolio project based on an e-commerce inventory dataset scraped from [Zepto](https://www.zeptonow.com/) — one of India’s fastest-growing quick-commerce startups. This project simulates real analyst workflows, from raw data exploration to business-focused data analysis.
+# 📊 SQL Data Analysis Project – Zepto Dataset
 
-This project is perfect for:
-- 📊 Data Analyst aspirants who want to build a strong **Portfolio Project** for interviews and LinkedIn
-- 📚 Anyone learning SQL hands-on
-- 💼 Preparing for interviews in retail, e-commerce, or product analytics
+👨‍💻 **Author:** Piyush Nanda
 
-# **🎥 Watch this [YouTube video](https://www.youtube.com/watch?v=x8dfQkKTyP0&list=PLAx-M6Di0SisFJ1rv5M_FRHUlGA5rtUf_&index=2) to implement the full project from scratch:**  
-[![SQL Data Analyst Portfolio Project using Zepto Inventory Dataset](https://github.com/user-attachments/assets/a1895ada-15e4-4f98-aa0d-597a4092c845)](https://www.youtube.com/watch?v=x8dfQkKTyP0&list=PLAx-M6Di0SisFJ1rv5M_FRHUlGA5rtUf_&index=2)
-🔗 *Link to Video:* [Watch on Youtube](https://www.youtube.com/watch?v=x8dfQkKTyP0&list=PLAx-M6Di0SisFJ1rv5M_FRHUlGA5rtUf_&index=2)
+---
 
 ## 📌 Project Overview
 
-The goal is to simulate how actual data analysts in the e-commerce or retail industries work behind the scenes to use SQL to:
+This project focuses on analyzing real-world data using SQL to extract meaningful insights based on user requirements. The dataset used simulates real business data (Zepto), and various SQL queries are applied to understand patterns, trends, and decision-making factors.
 
-✅ Set up a messy, real-world e-commerce inventory **database**
+The goal of this project is to demonstrate how SQL can be used effectively for **data retrieval, filtering, aggregation, and analysis** in a practical scenario.
 
-✅ Perform **Exploratory Data Analysis (EDA)** to explore product categories, availability, and pricing inconsistencies
+---
 
-✅ Implement **Data Cleaning** to handle null values, remove invalid entries, and convert pricing from paise to rupees
+## 🎯 Objectives
 
-✅ Write **business-driven SQL queries** to derive insights around **pricing, inventory, stock availability, revenue** and more
+* To perform data analysis using SQL queries
+* To extract meaningful insights from real-world datasets
+* To simulate user-based data requirements and solve them using SQL
+* To strengthen understanding of database operations and querying
 
-## 📁 Dataset Overview
-The dataset was sourced from [Kaggle](https://www.kaggle.com/datasets/palvinder2006/zepto-inventory-dataset/data?select=zepto_v2.csv) and was originally scraped from Zepto’s official product listings. It mimics what you’d typically encounter in a real-world e-commerce inventory system.
+---
 
-Each row represents a unique SKU (Stock Keeping Unit) for a product. Duplicate product names exist because the same product may appear multiple times in different package sizes, weights, discounts, or categories to improve visibility – exactly how real catalog data looks.
+## 🛠️ Tools & Technologies
 
-🧾 Columns:
-- **sku_id:** Unique identifier for each product entry (Synthetic Primary Key)
+* SQL
+* MySQL / PostgreSQL
+* pgAdmin 4
+* CSV Dataset (Zepto Data)
 
-- **name:** Product name as it appears on the app
+---
 
-- **category:** Product category like Fruits, Snacks, Beverages, etc.
+## 📂 Dataset
 
-- **mrp:** Maximum Retail Price (originally in paise, converted to ₹)
+The dataset used in this project is based on a **Zepto-like real-world data structure**, containing information such as:
 
-- **discountPercent:** Discount applied on MRP
+* Product details
+* Pricing
+* Categories
+* Availability
 
-- **discountedSellingPrice:** Final price after discount (also converted to ₹)
+---
 
-- **availableQuantity:** Units available in inventory
+## 🔍 SQL Concepts Used
 
-- **weightInGms:** Product weight in grams
+This project covers a wide range of SQL concepts, including:
 
-- **outOfStock:** Boolean flag indicating stock availability
+* Basic Queries (SELECT, WHERE)
+* Filtering and Sorting (ORDER BY, LIMIT)
+* Aggregations (COUNT, SUM, AVG)
+* Grouping Data (GROUP BY)
+* Conditional Queries
+* Data Exploration and Analysis
 
-- **quantity:** Number of units per package (mixed with grams for loose produce)
+---
 
-## 🔧 Project Workflow
+## 📈 Key Analysis Performed
 
-Here’s a step-by-step breakdown of what we do in this project:
+Some of the important queries and insights include:
 
-### 1. Database & Table Creation
-We start by creating a SQL table with appropriate data types:
+* Retrieving all product data from the dataset
+* Filtering products based on price and category
+* Finding average and total pricing insights
+* Identifying top-performing or frequently occurring data
+* Sorting and limiting results based on user needs
 
-```sql
-CREATE TABLE zepto (
-  sku_id SERIAL PRIMARY KEY,
-  category VARCHAR(120),
-  name VARCHAR(150) NOT NULL,
-  mrp NUMERIC(8,2),
-  discountPercent NUMERIC(5,2),
-  availableQuantity INTEGER,
-  discountedSellingPrice NUMERIC(8,2),
-  weightInGms INTEGER,
-  outOfStock BOOLEAN,
-  quantity INTEGER
-);
-```
+---
 
-### 2. Data Import
-- Loaded CSV using pgAdmin's import feature.
+## 💡 Use Case
 
- - If you're not able to use the import feature, write this code instead:
-```sql
-   \copy zepto(category,name,mrp,discountPercent,availableQuantity,
-            discountedSellingPrice,weightInGms,outOfStock,quantity)
-  FROM 'data/zepto_v2.csv' WITH (FORMAT csv, HEADER true, DELIMITER ',', QUOTE '"', ENCODING 'UTF8');
-```
-- Faced encoding issues (UTF-8 error), which were fixed by saving the CSV file using CSV UTF-8 format.
+This project demonstrates how SQL can be used to:
 
-### 3. 🔍 Data Exploration
-- Counted the total number of records in the dataset
+* Answer real-world business questions
+* Support decision-making through data
+* Analyze user-centric data efficiently
 
-- Viewed a sample of the dataset to understand structure and content
+---
 
-- Checked for null values across all columns
+## 🚀 How to Run the Project
 
-- Identified distinct product categories available in the dataset
+1. Open pgAdmin 4 or any SQL tool
+2. Create a new database
+3. Import the CSV dataset (`zepto_v2.csv`)
+4. Run the SQL script file (`Zepto_SQL_data_analysis.sql`)
+5. Execute queries and view results
 
-- Compared in-stock vs out-of-stock product counts
+---
 
-- Detected products present multiple times, representing different SKUs
+## 📊 Learning Outcomes
 
-### 4. 🧹 Data Cleaning
-- Identified and removed rows where MRP or discounted selling price was zero
+* Improved SQL query writing skills
+* Hands-on experience with real datasets
+* Understanding of data-driven decision making
+* Ability to solve user-based problems using SQL
 
-- Converted mrp and discountedSellingPrice from paise to rupees for consistency and readability
-  
-### 5. 📊 Business Insights
-- Found top 10 best-value products based on discount percentage
+---
 
-- Identified high-MRP products that are currently out of stock
+## 🔗 GitHub Repository
 
-- Estimated potential revenue for each product category
+Feel free to explore, fork, and contribute to this project!
 
-- Filtered expensive products (MRP > ₹500) with minimal discount
+---
 
-- Ranked top 5 categories offering highest average discounts
+## 📬 Contact
 
-- Calculated price per gram to identify value-for-money products
+👤 **Piyush Nanda**
 
-- Grouped products based on weight into Low, Medium, and Bulk categories
+* GitHub: https://github.com/piyushnanda02
+* LinkedIn: https://linkedin.com/in/piyush-nanda
 
-- Measured total inventory weight per product category
+---
 
-
-## 🛠️ How to Use This Project
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/amlanmohanty/zepto-SQL-data-analysis-project.git
-   cd zepto-SQL-data-analysis-project
-   ```
-2. **Open zepto_SQL_data_analysis.sql**
-
-    This file contains:
-
-      - Table creation
-
-      - Data exploration
-
-      - Data cleaning
-
-      - SQL Business analysis
-  
-3. **Load the dataset into pgAdmin or any other PostgreSQL client**
-
-      - Create a database and run the SQL file
-
-      - Import the dataset (convert to UTF-8 if necessary)
-
-4. **Follow along with the YouTube video for full walkthrough. 👨‍💼**
-
-## 📜 License
-
-MIT — feel free to fork, star, and use in your portfolio.
-
-## 👨‍💻 About the Author
-Hey, I’m Amlan Mohanty — a Data Analyst & Content Creator.
-I break down complex data topics into simple, practical content that actually helps you land a job.
-
- ### 🚀 Stay Connected & Join the Data Drool Community
-If you enjoyed this project and want to keep learning and growing as a data analyst, let’s stay in touch! I regularly share content around SQL, data analytics, portfolio projects, job tips, and more.
-
-🎥 YouTube: [Amlan Mohanty](https://www.youtube.com/@amlanmohanty1)
-- Beginner-friendly tutorials, real-world projects, job and career advice
-
-📺 Instagram: [data.drool](https://www.instagram.com/data.drool/)
-- Quick SQL tips, data memes, and behind-the-scenes content
-
-💼 LinkedIn: [Amlan Mohanty](https://www.linkedin.com/in/amlanmohanty1/)
-- Let’s connect professionally and grow your data career
-
-
-## 💡 Thanks for checking out the project! Your support means a lot — feel free to star ⭐ this repo or share it with someone learning SQL.🚀
-
+⭐ If you found this project helpful, consider giving it a star!
